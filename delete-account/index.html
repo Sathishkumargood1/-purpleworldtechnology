@@ -30,6 +30,19 @@
     th { background:var(--mist-100); }
     footer { border-top:1px solid var(--line); padding:20px; text-align:center; font-size:.9rem; color:#6b5a78; }
     footer a { margin:0 8px; }
+    /* 13-Dec-2026 small-phone fit: long words and emails wrap instead of pushing the page sideways */
+    th, td { overflow-wrap:anywhere; }
+    main a, footer a { overflow-wrap:anywhere; }
+    footer { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 0; }
+    footer a { display:inline-block; padding:8px 0; }
+    footer p { flex-basis:100%; margin-top:8px; }
+    @media (max-width:480px) {
+      main { padding:24px 16px 48px; }
+      .bar { padding:14px 16px; }
+      h1 { font-size:1.6rem; }
+      table { font-size:.88rem; }
+      th, td { padding:6px 7px; }
+    }
   </style>
 </head>
 <body>

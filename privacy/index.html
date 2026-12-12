@@ -30,13 +30,26 @@
     th { background:var(--mist-100); }
     footer { border-top:1px solid var(--line); padding:20px; text-align:center; font-size:.9rem; color:#6b5a78; }
     footer a { margin:0 8px; }
+    /* 13-Dec-2026 small-phone fit: long words and emails wrap instead of pushing the page sideways */
+    th, td { overflow-wrap:anywhere; }
+    main a, footer a { overflow-wrap:anywhere; }
+    footer { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 0; }
+    footer a { display:inline-block; padding:8px 0; }
+    footer p { flex-basis:100%; margin-top:8px; }
+    @media (max-width:480px) {
+      main { padding:24px 16px 48px; }
+      .bar { padding:14px 16px; }
+      h1 { font-size:1.6rem; }
+      table { font-size:.88rem; }
+      th, td { padding:6px 7px; }
+    }
   </style>
 </head>
 <body>
   <header><div class="bar"><img src="/images/pwtlogo.png" alt="Purple World Technology logo"><a href="/">Purple World Technology</a></div></header>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 28 November 2026</p>
+    <p class="updated">Last updated: 13 December 2026</p>
 <h2>1. Who we are</h2>
 <p>Purple One is a billing, stock, accounts and staff app for small and medium businesses in India. It is made and run by <strong>Purple World Technology</strong>, a sole proprietorship owned by Sathishkumar, Chetti Palayam, Tiruppur, Tamil Nadu 641603, India ("we", "us"). This policy covers the Purple One Android app, the Purple One web viewer, and our website purpleworldtechnology.com.</p>
 <h2>2. Our role: who decides what happens to the data</h2>
@@ -55,6 +68,7 @@
 <tr><td>Staff access</td><td>Name, email, phone, role and permissions of people the owner invites to the app</td><td>Give each person the right access</td></tr>
 <tr><td>Device and security</td><td>A random device ID made by the app, device name, IP address, sign-in time, session tokens, activation or licence key, and a one-way fingerprint (a SHA-256 hash made from the phone's Android ID). We use the fingerprint only to allow one free trial per phone and business type. It is still a device identifier, so we treat it as personal data. We keep it even after you delete your account, so the same phone cannot start repeat free trials, and we never use it for advertising. If a free trial is refused by mistake, write to us (section 14) and we will review it.</td><td>Keep sessions secure, limit devices per plan, prevent trial abuse and misuse</td></tr>
 <tr><td>Push token</td><td>Firebase Cloud Messaging token of the device</td><td>Send in-app alerts and account notices</td></tr>
+<tr><td>App diagnostics and use (optional, only if you allow it)</td><td>Crash reports (the error details, plus the phone model, Android version and app version at that moment), app speed data (how fast screens open and how long calls to our server take), which screens are opened, and a Firebase installation ID and a random install ID made by the app. We never put names, phone numbers, amounts, bill details or any other business records in these reports.</td><td>Find and fix crashes, keep the app fast, and see which features are used. See section 4B</td></tr>
 <tr><td>Subscription</td><td>Plan, expiry date and the activation key you used</td><td>Activate and renew the plan</td></tr>
 <tr><td>Audit log</td><td>Which action, by which user and device, when, and the old and new value (phone, address and bank details are masked)</td><td>Security and accountability for sensitive actions</td></tr>
 <tr><td>Emails and messages</td><td>Your email address and the one-time codes we send, and anything you write to us</td><td>Verification, security notices, support</td></tr>
@@ -72,21 +86,31 @@
 <p>When you share a bill or report, the app hands a PDF or file to the app you pick, such as WhatsApp. The file goes only where you send it.</p>
 <h2>4A. Using the Purple One web viewer</h2>
 <p>The web viewer is a read-only page where the owner, and staff the owner has allowed, sign in to see bills and reports. It uses the same account data as the app (email, password, PIN) and records your IP address and sign-in time for security. It keeps you signed in with a secure, HTTP-only cookie that ends after a period of inactivity. It uses no advertising cookies, no trackers, no analytics and no third-party scripts, and it stores no business data in your browser. Everything this policy says about security, retention, your rights and deletion applies to the web viewer in the same way.</p>
+<h2>4B. Crash reports, app use and speed (your choice)</h2>
+<p>The first time you open the app it asks you two questions. You can say yes or no to each one separately, and you can change your answer at any time in <strong>Settings, Privacy and data sharing</strong>. Until you answer, nothing is sent. Test builds of the app never send these reports.</p>
+<ul>
+<li><strong>Crash reports:</strong> if the app stops by itself, the error details are sent so that we can fix the problem.</li>
+<li><strong>App use and speed:</strong> which screens are opened and how fast they work.</li>
+</ul>
+<p>These reports go to Google Firebase (Crashlytics, Performance Monitoring and Analytics). We do not send your name, phone number, email, customers, farmers, suppliers, amounts, bills or any other business records in them. The app removes numbers, emails and amounts from error text before it is sent. The advertising ID, ad personalisation and ad storage are switched off, and we use these reports for no advertising.</p>
+<p>Two more Firebase services run even if you say no to both questions, because they carry no personal data: <strong>Remote Config</strong> (lets us switch features and these reports on or off for every phone) and <strong>App Check</strong> (uses Google Play to check that the app is the genuine app from the Play Store, so copied or changed apps cannot use our server). They use the Firebase installation ID of the phone.</p>
+<p>If you switch a report off, nothing new is sent from then on. What was already sent stays until it expires (section 9).</p>
 <h2>5. Why we use the data, and on what basis</h2>
 <ul>
 <li>To provide the service you asked for: accounts, sign-in, invoices, sync across devices, staff access. We do this because it is needed to give you the service. Where we rely on your consent, we ask for it separately from the Terms, record when you gave it, and you can withdraw it as described below.</li>
 <li>To keep the service safe: secure sessions, limit devices per plan, detect misuse and fraud.</li>
 <li>To meet legal duties: we keep tax invoices and accounting records for 8 years or for the period the law requires, whichever is longer, and longer where a legal case or investigation requires it.</li>
 <li>To send service messages: verification codes, security notices, plan and activation notices.</li>
+<li>To find and fix crashes, keep the app fast and see which features are used: only if you switch on "Crash reports" or "App use and speed" in the app. This is based on your consent.</li>
 </ul>
-<p>You can withdraw consent at any time by writing to us (section 14). Withdrawing does not affect what we did before. If we depend on that consent to run the service, we may no longer be able to provide it. You do not need to delete your whole account to withdraw consent for something we can stop separately.</p>
+<p>You can withdraw consent at any time by writing to us (section 14). Withdrawing does not affect what we did before. If we depend on that consent to run the service, we may no longer be able to provide it. You do not need to delete your whole account to withdraw consent for something we can stop separately. For crash reports and app-use data you can withdraw in the app itself: Settings, Privacy and data sharing.</p>
 <h2>6. Who we share data with</h2>
 <p>We do not sell personal data. We use these service providers to run Purple One, and each receives only what it needs. If we add or change a provider that handles personal data, we will update this list and show a notice in the app before the change takes effect:</p>
 <table>
 <tr><th>Provider</th><th>What it does</th><th>Data it handles</th></tr>
 <tr><td>DigitalOcean</td><td>Hosts our servers in Bangalore, India</td><td>All app data, encrypted in transit</td></tr>
 <tr><td>Cloudflare</td><td>DNS, website hosting, encrypted off-site backups (R2)</td><td>Website traffic; encrypted backup files that cannot be read without our key</td></tr>
-<tr><td>Google Firebase Cloud Messaging</td><td>Delivers push notifications</td><td>Push token and notification text</td></tr>
+<tr><td>Google Firebase</td><td>Delivers push notifications (Cloud Messaging); crash reports, app speed and app use (Crashlytics, Performance Monitoring, Analytics) only if you allow them; our on/off settings (Remote Config); checks that the app is the genuine Play Store app (App Check)</td><td>Push token and notification text. If you allow them: crash details, speed and screen-use data and the Firebase installation ID. Never names, numbers, amounts or business records</td></tr>
 <tr><td>Brevo</td><td>Sends verification and security emails</td><td>Your email address and the code or notice text</td></tr>
 <tr><td>Google Play</td><td>Delivers and updates the app</td><td>Nothing personal from us. Google handles installs under its own privacy policy</td></tr>
 </table>
@@ -114,6 +138,8 @@
 <tr><td>Sign-in and device history</td><td>365 days</td></tr>
 <tr><td>In-app notifications</td><td>60 days</td></tr>
 <tr><td>Push tokens of devices that stopped working</td><td>30 days</td></tr>
+<tr><td>Crash reports and app speed data (only if you allowed them)</td><td>Up to 90 days at Firebase, then removed</td></tr>
+<tr><td>Screen-use data (only if you allowed it)</td><td>2 months at Firebase, then removed</td></tr>
 <tr><td>Encrypted backups</td><td>Daily copies 14 days, weekly 35 days, monthly and yearly copies up to about 13 months. Erased data leaves backups only as they expire</td></tr>
 </table>
 <h2>10. Your rights</h2>
@@ -130,7 +156,7 @@
 <h2>12. Children</h2>
 <p>Purple One is for businesses and is not meant for anyone under 18. We do not knowingly collect data from children. If you think a child has given us data, write to us and we will erase it.</p>
 <h2>13. Cookies and the website</h2>
-<p>The web viewer uses only the cookies needed to keep you signed in (secure and HTTP-only). It uses no advertising cookies. Our marketing website (purpleworldtechnology.com) uses Microsoft Clarity and Cloudflare Web Analytics to count visits (Clarity may set cookies), Google Fonts for text styles, and a small script library served from Cloudflare's cdnjs. These are not used in the app or in the web viewer.</p>
+<p>The web viewer uses only the cookies needed to keep you signed in (secure and HTTP-only). It uses no advertising cookies. Our marketing website (purpleworldtechnology.com) uses Microsoft Clarity and Cloudflare Web Analytics to count visits (Clarity may set cookies) and Google Fonts for text styles. These are not used in the web viewer. The app has its own, separate choices in section 4B.</p>
 <h2>14. Changes and contact</h2>
 <p>We will update this policy when what we do with data changes. We will show a notice in the app and change the date above. If a change needs your consent, we will ask again.</p>
 <p><strong>Grievance Officer:</strong> Sathishkumar (Founder), Purple World Technology, Chetti Palayam, Tiruppur, Tamil Nadu 641603, India. Email <a href="mailto:support@purpleworldtechnology.com">support@purpleworldtechnology.com</a>. Phone <a href="tel:+919942740469">+91 99427 40469</a>. We acknowledge within 48 hours and resolve within 30 days.</p>
